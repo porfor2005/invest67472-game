@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Control Dashboard — โต๊ะผู้คุมเกม</title>
+  <title>Mini Invest Game — เกมจัดสรรเงินลงทุน</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-pink: #ffe9f3;
-      --bg-sky: #e3f4ff;
-      --card: rgba(255, 255, 255, 0.92);
-      --ink: #27304f;
-      --muted: #64748b;
-      --pink: #ff6fa5;
-      --pink-deep: #e84a86;
-      --sky: #38bdf8;
-      --sky-deep: #0284c7;
-      --open-bg: #dcfce7;
-      --open-fg: #15803d;
-      --locked-bg: #fee2e2;
-      --locked-fg: #b91c1c;
-      --border: #e2e8f0;
-      --shadow: 0 14px 36px rgba(39, 48, 79, 0.08);
+      --bg-cream: #fff9f5;
+      --card: #ffffff;
+      --ink: #3b2f4a;
+      --muted: #7b6d8d;
+      --pink: #ff8fab;
+      --pink-soft: #ffe5ec;
+      --mint: #72efdd;
+      --mint-soft: #e6fffb;
+      --lavender: #b8b8ff;
+      --danger: #e63946;
+      --danger-soft: #ffe5e8;
+      --border: #f0e6f6;
+      --shadow: 0 12px 30px rgba(91, 67, 122, 0.08);
     }
 
     * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
@@ -31,483 +29,516 @@
     body {
       margin: 0;
       min-height: 100vh;
-      color: var(--ink);
       background:
-        radial-gradient(circle at 10% 12%, var(--bg-pink) 0%, transparent 45%),
-        radial-gradient(circle at 92% 14%, var(--bg-sky) 0%, transparent 48%),
-        linear-gradient(160deg, #fff7fb 0%, #f2f9ff 100%);
+        radial-gradient(circle at 12% 15%, #ffe5ec 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, #e6fffb 0%, transparent 42%),
+        radial-gradient(circle at 50% 100%, #f3e8ff 0%, transparent 50%),
+        var(--bg-cream);
+      color: var(--ink);
       padding: 24px 16px 64px;
     }
 
-    .wrap { max-width: 980px; margin: 0 auto; }
+    .container { max-width: 920px; margin: 0 auto; }
 
-    .header {
+    .hero {
       text-align: center;
       margin-bottom: 20px;
     }
-    .tag {
-      display: inline-block;
-      background: #fff;
-      border: 1.5px solid #fbcfe8;
-      color: var(--pink-deep);
-      padding: 5px 14px;
+    .hero .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      color: var(--muted);
       box-shadow: var(--shadow);
     }
-    .header h1 {
+    .hero h1 {
       margin: 10px 0 4px;
       font-size: clamp(24px, 4vw, 34px);
-      background: linear-gradient(90deg, var(--pink-deep), var(--sky-deep));
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff6b9d, #845ef7);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .header p { margin: 0; color: var(--muted); font-size: 14px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 14px; }
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid #e9d5ff;
+      border: 1.5px solid var(--border);
       border-radius: 24px;
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
     }
 
-    /* 1. แถบแสดงสถานะด้านบน */
-    .top-status {
+    .status-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .status-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 12px;
-    }
-    .round-pill {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1.5px solid #bae6fd;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .badge-status {
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.4px;
-    }
-    .badge-status.open {
-      background: var(--open-bg);
-      color: var(--open-fg);
-      border: 1.5px solid #86efac;
-    }
-    .badge-status.locked {
-      background: var(--locked-bg);
-      color: var(--locked-fg);
-      border: 1.5px solid #fca5a5;
+      justify-content: space-between;
+      align-items: center;
+      background: #faf6ff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .card-title {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
+    .pill {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
     }
-    .card-sub {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .pill.open { background: var(--mint-soft); color: #0f766e; border: 1px solid #99f6e4; }
+    .pill.locked { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecdd3; }
 
     .btn {
       border: none;
       border-radius: 14px;
-      padding: 12px 18px;
+      padding: 12px 20px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
     }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-toggle-open {
-      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+    .btn-primary {
+      background: linear-gradient(135deg, #ff758f, #9b72cf);
       color: #fff;
-      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.25);
-    }
-    .btn-toggle-lock {
-      background: linear-gradient(135deg, #fb7185, #e11d48);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.25);
-    }
-    .btn-pink {
-      background: linear-gradient(135deg, #ff75a0, #f472b6);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(244, 114, 182, 0.3);
-    }
-    .btn-sky {
-      background: linear-gradient(135deg, #38bdf8, #60a5fa);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 8px 18px rgba(255, 117, 143, 0.3);
     }
     .btn-soft {
-      background: #f1f5f9;
-      color: var(--ink);
+      background: var(--pink-soft);
+      color: #b5175d;
     }
 
-    /* 3. โซนสุ่มเลขนำโชค */
-    .lucky-display {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 16px;
-      border-radius: 28px;
-      font-size: 48px;
+    .login-box {
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .login-box label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .input-id {
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
       font-weight: 700;
-      color: var(--pink-deep);
-      background: linear-gradient(145deg, #fff0f6, #e0f2fe);
-      border: 3px solid #f9a8d4;
-      box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.9);
-    }
-    .lucky-display.rolling {
-      animation: popRoll 0.14s infinite alternate;
-      border-color: var(--sky);
-      color: var(--sky-deep);
-    }
-    @keyframes popRoll {
-      from { transform: scale(0.96) rotate(-3deg); }
-      to   { transform: scale(1.05) rotate(3deg); }
-    }
-
-    /* 4. ตาราง Top 10 Leaderboard */
-    .lb-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      outline: none;
       margin-bottom: 14px;
     }
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 16px;
-      border: 1.5px solid #e0f2fe;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #fff;
-      min-width: 420px;
-    }
-    th {
-      background: linear-gradient(90deg, #fce7f3, #e0f2fe);
-      color: var(--ink);
-      font-weight: 700;
-      padding: 12px 14px;
-      text-align: left;
-      font-size: 14px;
-    }
-    td {
-      padding: 11px 14px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 14px;
-    }
-    tr:nth-child(1) td { background: #fffbeb; font-weight: 700; }
-    tr:nth-child(2) td { background: #f8fafc; font-weight: 600; }
-    tr:nth-child(3) td { background: #fff7ed; font-weight: 600; }
-    .num-right { text-align: right; font-variant-numeric: tabular-nums; }
+    .input-id:focus { border-color: var(--pink); }
 
-    .toast {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 13px;
+    .alert {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
       font-weight: 500;
       display: none;
     }
-    .toast.show { display: block; }
-    .toast.ok { background: var(--open-bg); color: var(--open-fg); }
-    .toast.err { background: var(--locked-bg); color: var(--locked-fg); }
-    .toast.info { background: #e0f2fe; color: #0369a1; }
+    .alert.show { display: block; }
+    .alert.error { background: var(--danger-soft); color: var(--danger); }
+    .alert.success { background: var(--mint-soft); color: #0f766e; }
+
+    /* หน้า 2: แถบข้อมูล 4 ค่า */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hud-item {
+      background: #fdfaff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .hud-label { font-size: 12px; color: var(--muted); }
+    .hud-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .hud-value.neg { color: var(--danger); }
+    .hud-item.neg-box {
+      background: var(--danger-soft);
+      border-color: #fda4af;
+    }
+
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .asset-card {
+      background: #fffdfd;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .asset-card label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .asset-card input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e9def5;
+      font-size: 15px;
+      outline: none;
+    }
+    .asset-card input:focus { border-color: var(--lavender); }
+
+    .extras {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      background: #faf6ff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-row input { width: 20px; height: 20px; accent-color: #ff758f; }
+    .extras select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e2d5f5;
+      background: #fff;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="header">
-      <div class="tag">🎛️ Game Master Control Room</div>
-      <h1>แดชบอร์ดควบคุมเกมการเงิน</h1>
-      <p>สลับสถานะรับแผน • สุ่มเลขนำโชค 1–10 • อัปเดตกระดาน Top 10 แบบสดๆ</p>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">✨ Game Modeling • Portfolio Arena</div>
+      <h1>เกมจัดสรรเงินลงทุนสุดคิ้วท์</h1>
+      <p>วางแผนพอร์ต 14 สินทรัพย์ เลือกเลขนำโชค แล้วส่งแผนเข้า Google Sheets</p>
     </div>
 
-    <!-- 1. แถบแสดงสถานะด้านบน -->
-    <section class="card top-status">
-      <div class="status-group">
-        <div class="round-pill">รอบปัจจุบัน: <span id="roundText">-</span></div>
-        <div id="statusBadge" class="badge-status locked">LOCKED</div>
+    <!-- แถบสถานะรอบและเกม (ดึงจาก Settings!F3 และ Settings!E2) -->
+    <div class="card status-bar">
+      <div>
+        รอบปัจจุบัน: <strong id="roundBadge">-</strong>
+        <span id="statusBadge" class="pill locked" style="margin-left: 8px;">กำลังโหลด...</span>
       </div>
-      <button id="syncBtn" class="btn btn-soft" type="button">🔄 ซิงก์สถานะล่าสุด</button>
+      <button id="refreshBtn" class="btn btn-soft" type="button">🔄 รีเฟรชเช็คสถานะ</button>
+    </div>
+
+    <!-- หน้า 1: หน้าเข้าสู่ระบบ -->
+    <section id="loginView" class="card login-box">
+      <label for="playerIdInput">รหัสผู้เล่น (1 – 100)</label>
+      <input id="playerIdInput" class="input-id" type="number" min="1" max="100" placeholder="เช่น 001 หรือ 12" />
+      <button id="loginBtn" class="btn btn-primary" style="width: 100%;" type="button">เข้าสู่ระบบ</button>
+      <div id="loginAlert" class="alert error"></div>
     </section>
 
-    <div class="grid-2">
-      <!-- 2. ปุ่มควบคุม เปิด/ปิด ระบบเกม (Settings!E3) -->
-      <section class="card">
-        <h2 class="card-title">🚦 ควบคุมเปิด/ปิดระบบเกม</h2>
-        <p class="card-sub">สั่งเปลี่ยนสถานะใน <code>Settings!E3</code> ทันที (Open / Locked)</p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button id="toggleStatusBtn" class="btn btn-toggle-open" type="button">
-            สลับเป็น OPEN (เปิดรับแผน)
-          </button>
+    <!-- หน้า 2: หน้าจัดสรรเงินลงทุน -->
+    <section id="gameView" class="card hidden">
+      <!-- แถบข้อมูล 4 ค่า -->
+      <div class="hud">
+        <div class="hud-item">
+          <div class="hud-label">รหัสผู้เล่น (ID)</div>
+          <div id="hudId" class="hud-value">-</div>
         </div>
-        <div id="statusToast" class="toast"></div>
-      </section>
+        <div class="hud-item">
+          <div class="hud-label">รอบปัจจุบัน</div>
+          <div id="hudRound" class="hud-value">-</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">งบลงทุนที่ใช้ได้ในรอบนี้</div>
+          <div id="hudBudget" class="hud-value">0 บาท</div>
+        </div>
+        <div id="remainingBox" class="hud-item">
+          <div class="hud-label">เงินคงเหลือจัดสรร</div>
+          <div id="hudRemaining" class="hud-value">0 บาท</div>
+        </div>
+      </div>
 
-      <!-- 3. โซนสุ่มเลขนำโชค (Settings!F4) -->
-      <section class="card" style="text-align:center;">
-        <h2 class="card-title" style="justify-content:center;">🍀 สุ่มเลขนำโชค (1–10)</h2>
-        <p class="card-sub">เลขปัจจุบันจาก <code>Settings!F4</code></p>
-        <div id="luckyBox" class="lucky-display">-</div>
-        <button id="drawLuckyBtn" class="btn btn-pink" type="button">🎲 สุ่มเลขนำโชค (1–10)</button>
-        <div id="luckyToast" class="toast"></div>
-      </section>
-    </div>
+      <!-- 14 สินทรัพย์จาก Settings!A2:A15 -->
+      <div id="assetsGrid" class="assets-grid"></div>
 
-    <!-- 4. โซนตารางคะแนน Top 10 Leaderboard (A2:C11) -->
-    <section class="card">
-      <div class="lb-head">
+      <!-- ประกันภัยและเลขนำโชค -->
+      <div class="extras">
+        <label class="check-row">
+          <input id="insuranceCheck" type="checkbox" />
+          <span>🛡️ ซื้อประกันภัยความเสี่ยง (-10,000 บาท)</span>
+        </label>
         <div>
-          <h2 class="card-title" style="margin-bottom:2px;">🏆 Top 10 Leaderboard</h2>
-          <p class="card-sub" style="margin:0;">ดึงสดจากแท็บ <code>LeaderBoard</code> ช่วง <code>A2:C11</code> (กดรีเฟรชได้ไม่จำกัดครั้ง)</p>
+          <label for="luckySelect" style="font-weight: 600; font-size: 14px;">🍀 เลขนำโชค (1–10)</label>
+          <select id="luckySelect">
+            <option value="">-- เลือกเลขนำโชค --</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+            <option value="10">10</option>
+          </select>
         </div>
-        <button id="refreshLbBtn" class="btn btn-sky" type="button">📊 ดึงคะแนนล่าสุด (Refresh Scores)</button>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:110px;">อันดับ</th>
-              <th>รหัสผู้เล่น (ID)</th>
-              <th class="num-right">ยอดเงิน NAV (บาท)</th>
-            </tr>
-          </thead>
-          <tbody id="lbBody">
-            <tr><td colspan="3" style="text-align:center; color:#64748b;">กดปุ่ม "ดึงคะแนนล่าสุด" เพื่อโหลดข้อมูล</td></tr>
-          </tbody>
-        </table>
+      <div class="actions">
+        <button id="logoutBtn" class="btn btn-soft" type="button">← กลับหน้าเข้าสู่ระบบ</button>
+        <button id="submitBtn" class="btn btn-primary" type="button">💌 ส่งแผนการลงทุน</button>
       </div>
-      <div id="lbToast" class="toast"></div>
+      <div id="gameAlert" class="alert"></div>
     </section>
   </div>
 
   <script>
-    // URL ของ Google Apps Script Web App
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyM_wYISFtvMg1SqJX-hcdy8Wf1lhOPFmnRUae0kzU8VD0-dwbUOTvJ6h9jj6mOUvt0qw/exec';
+    // URL Web App ที่ Deploy จาก Google Apps Script ของคุณ
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxSwlgJM-S7dJ_so7D29Kb2c5AZTNOnMskrfcDDAv8BfgcCbNcKCPesp2MQ_4jlHBsG6Q/exec';
 
-    let currentStatus = 'LOCKED';
-
-    const el = {
-      roundText: document.getElementById('roundText'),
-      statusBadge: document.getElementById('statusBadge'),
-      syncBtn: document.getElementById('syncBtn'),
-      toggleStatusBtn: document.getElementById('toggleStatusBtn'),
-      statusToast: document.getElementById('statusToast'),
-      luckyBox: document.getElementById('luckyBox'),
-      drawLuckyBtn: document.getElementById('drawLuckyBtn'),
-      luckyToast: document.getElementById('luckyToast'),
-      refreshLbBtn: document.getElementById('refreshLbBtn'),
-      lbBody: document.getElementById('lbBody'),
-      lbToast: document.getElementById('lbToast')
+    let currentState = {
+      status: 'LOCKED',
+      round: '-',
+      playerId: null,
+      budget: 0,
+      assets: []
     };
 
-    function showToast(target, msg, type = 'info') {
+    const el = {
+      roundBadge: document.getElementById('roundBadge'),
+      statusBadge: document.getElementById('statusBadge'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      loginView: document.getElementById('loginView'),
+      gameView: document.getElementById('gameView'),
+      playerIdInput: document.getElementById('playerIdInput'),
+      loginBtn: document.getElementById('loginBtn'),
+      loginAlert: document.getElementById('loginAlert'),
+      hudId: document.getElementById('hudId'),
+      hudRound: document.getElementById('hudRound'),
+      hudBudget: document.getElementById('hudBudget'),
+      hudRemaining: document.getElementById('hudRemaining'),
+      remainingBox: document.getElementById('remainingBox'),
+      assetsGrid: document.getElementById('assetsGrid'),
+      insuranceCheck: document.getElementById('insuranceCheck'),
+      luckySelect: document.getElementById('luckySelect'),
+      logoutBtn: document.getElementById('logoutBtn'),
+      submitBtn: document.getElementById('submitBtn'),
+      gameAlert: document.getElementById('gameAlert')
+    };
+
+    const fmtMoney = (n) => Number(n || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 }) + ' บาท';
+
+    function showAlert(target, msg, type = 'error') {
       target.textContent = msg;
-      target.className = `toast show ${type}`;
+      target.className = `alert show ${type}`;
     }
 
-    function formatNav(val) {
-      const num = Number(val);
-      if (Number.isNaN(num)) return '-';
-      return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function hideAlert(target) {
+      target.className = 'alert';
+      target.textContent = '';
     }
 
-    function renderStatus(status, round) {
-      const norm = String(status || 'LOCKED').trim().toUpperCase();
-      currentStatus = norm === 'OPEN' ? 'OPEN' : 'LOCKED';
+    // อัปเดตหน้าตาตามสถานะ OPEN / LOCKED
+    function applyStatusUI(status, round) {
+      const isOpen = String(status).toUpperCase() === 'OPEN';
+      currentState.status = isOpen ? 'OPEN' : 'LOCKED';
+      currentState.round = round;
 
-      if (round !== undefined && round !== null && round !== '') {
-        el.roundText.textContent = round;
-      }
+      el.roundBadge.textContent = round ?? '-';
+      el.statusBadge.textContent = isOpen ? 'OPEN (เปิดรับแผน)' : 'LOCKED';
+      el.statusBadge.className = `pill ${isOpen ? 'open' : 'locked'}`;
 
-      if (currentStatus === 'OPEN') {
-        el.statusBadge.textContent = 'OPEN';
-        el.statusBadge.className = 'badge-status open';
-        el.toggleStatusBtn.textContent = 'สลับเป็น LOCKED (ปิดรับแผน)';
-        el.toggleStatusBtn.className = 'btn btn-toggle-lock';
+      el.playerIdInput.disabled = !isOpen;
+      el.loginBtn.disabled = !isOpen;
+
+      if (!isOpen) {
+        showAlert(el.loginAlert, 'ระบบปิดรับส่งแผนชั่วคราว', 'error');
       } else {
-        el.statusBadge.textContent = 'LOCKED';
-        el.statusBadge.className = 'badge-status locked';
-        el.toggleStatusBtn.textContent = 'สลับเป็น OPEN (เปิดรับแผน)';
-        el.toggleStatusBtn.className = 'btn btn-toggle-open';
+        hideAlert(el.loginAlert);
       }
     }
 
-    async function callApi(paramsObj) {
-      const qs = new URLSearchParams(paramsObj).toString();
-      const res = await fetch(`${API_URL}?${qs}`, { method: 'GET' });
-      return res.json();
-    }
-
-    // โหลดสถานะเริ่มต้น (รอบ Settings!F3, สถานะ, เลขนำโชค Settings!F4)
-    async function syncDashboard() {
-      el.syncBtn.disabled = true;
+    // ดึงสถานะและรอบล่าสุดจากชีต Settings
+    async function fetchStatus() {
+      el.refreshBtn.disabled = true;
       try {
-        const data = await callApi({ action: 'status' });
-        renderStatus(data.status, data.round);
-        if (data.luckyNumber !== undefined && data.luckyNumber !== null && data.luckyNumber !== '') {
-          el.luckyBox.textContent = data.luckyNumber;
-        }
-        showToast(el.statusToast, 'ซิงก์สถานะจากชีตเรียบร้อยแล้ว', 'info');
-      } catch (err) {
-        showToast(el.statusToast, 'เชื่อมต่อ API ไม่ได้: ' + err.message, 'err');
-      } finally {
-        el.syncBtn.disabled = false;
-      }
-    }
-
-    // 2. สลับสถานะ Open / Locked (เรียก toggleStatus -> Settings!E3)
-    async function handleToggleStatus() {
-      const nextStatus = currentStatus === 'OPEN' ? 'LOCKED' : 'OPEN';
-      el.toggleStatusBtn.disabled = true;
-      try {
-        const data = await callApi({
-          action: 'toggleStatus',
-          targetCell: 'E3',
-          status: nextStatus
-        });
-        const confirmed = data.status || nextStatus;
-        renderStatus(confirmed, data.round);
-        showToast(el.statusToast, data.message || `อัปเดต Settings!E3 เป็น ${confirmed} แล้ว`, 'ok');
-      } catch (err) {
-        showToast(el.statusToast, 'สลับสถานะไม่สำเร็จ: ' + err.message, 'err');
-      } finally {
-        el.toggleStatusBtn.disabled = false;
-      }
-    }
-
-    // 3. สุ่มเลขนำโชค 1-10 พร้อมแอนิเมชันลุ้นเลขสั้นๆ
-    async function handleDrawLucky() {
-      el.drawLuckyBtn.disabled = true;
-      el.luckyBox.classList.add('rolling');
-      showToast(el.luckyToast, 'กำลังลุ้นเลขนำโชค...', 'info');
-
-      const start = Date.now();
-      const roller = setInterval(() => {
-        el.luckyBox.textContent = Math.floor(Math.random() * 10) + 1;
-      }, 90);
-
-      try {
-        const data = await callApi({
-          action: 'drawLuckyNumber',
-          targetCell: 'F4'
-        });
-
-        const elapsed = Date.now() - start;
-        if (elapsed < 750) {
-          await new Promise((r) => setTimeout(r, 750 - elapsed));
-        }
-
-        clearInterval(roller);
-        el.luckyBox.classList.remove('rolling');
-
-        const finalNum = data.luckyNumber ?? data.number;
-        if (finalNum !== undefined && finalNum !== null) {
-          el.luckyBox.textContent = finalNum;
-          showToast(el.luckyToast, `ได้เลขนำโชค ${finalNum} (บันทึกลง Settings!F4 แล้ว)`, 'ok');
+        const res = await fetch(`${API_URL}?action=status`);
+        const data = await res.json();
+        if (data.ok) {
+          currentState.assets = data.assets || [];
+          applyStatusUI(data.status, data.round);
         } else {
-          showToast(el.luckyToast, data.message || 'ไม่ได้รับเลขจากหลังบ้าน', 'err');
+          showAlert(el.loginAlert, data.message || 'เช็กสถานะไม่สำเร็จ', 'error');
         }
       } catch (err) {
-        clearInterval(roller);
-        el.luckyBox.classList.remove('rolling');
-        showToast(el.luckyToast, 'สุ่มเลขไม่สำเร็จ: ' + err.message, 'err');
+        showAlert(el.loginAlert, 'เชื่อมต่อ API ไม่ได้ กรุณาตรวจสอบสิทธิ์ Web App (Anyone)', 'error');
       } finally {
-        el.drawLuckyBtn.disabled = false;
+        el.refreshBtn.disabled = false;
       }
     }
 
-    // 4. ดึงคะแนน Top 10 จาก LeaderBoard (A2:C11)
-    async function handleGetLeaderboard() {
-      el.refreshLbBtn.disabled = true;
-      showToast(el.lbToast, 'กำลังดึงคะแนนล่าสุด...', 'info');
-      try {
-        const data = await callApi({
-          action: 'getLeaderboard',
-          range: 'A2:C11'
-        });
+    // สร้างช่องกรอก 14 สินทรัพย์แบบ Dynamic
+    function renderAssets(assets) {
+      el.assetsGrid.innerHTML = '';
+      const list = assets.length ? assets : Array.from({ length: 14 }, (_, i) => `Asset ${i + 1}`);
+      list.slice(0, 14).forEach((name, idx) => {
+        const box = document.createElement('div');
+        box.className = 'asset-card';
+        box.innerHTML = `
+          <label for="asset_${idx}"><span>${name}</span><span>THB</span></label>
+          <input id="asset_${idx}" class="asset-input" type="number" min="0" step="100" value="0" />
+        `;
+        box.querySelector('input').addEventListener('input', recalcRemaining);
+        el.assetsGrid.appendChild(box);
+      });
+    }
 
-        const rows = Array.isArray(data.leaderboard) ? data.leaderboard : [];
-        if (!rows.length) {
-          el.lbBody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#64748b;">ยังไม่มีข้อมูลคะแนนใน A2:C11</td></tr>';
-          showToast(el.lbToast, 'อัปเดตแล้ว (ยังไม่พบข้อมูลใน LeaderBoard!A2:C11)', 'info');
+    // คำนวณเงินคงเหลือจัดสรรแบบ Real-time (งบนิ่ง ไม่ขยับตามการกรอก)
+    function recalcRemaining() {
+      const inputs = [...document.querySelectorAll('.asset-input')];
+      const sumAssets = inputs.reduce((sum, inp) => sum + Math.max(0, Number(inp.value) || 0), 0);
+      const insuranceCost = el.insuranceCheck.checked ? 10000 : 0;
+      const remaining = currentState.budget - sumAssets - insuranceCost;
+
+      el.hudRemaining.textContent = fmtMoney(remaining);
+      const isNeg = remaining < 0;
+      el.hudRemaining.classList.toggle('neg', isNeg);
+      el.remainingBox.classList.toggle('neg-box', isNeg);
+      el.submitBtn.disabled = isNeg;
+    }
+
+    // เข้าสู่ระบบและดึงงบจาก Final_Calculation
+    async function handleLogin() {
+      hideAlert(el.loginAlert);
+      const playerId = Number(el.playerIdInput.value);
+      if (!Number.isInteger(playerId) || playerId < 1 || playerId > 100) {
+        showAlert(el.loginAlert, 'กรุณากรอกรหัสผู้เล่นระหว่าง 1 – 100', 'error');
+        return;
+      }
+
+      el.loginBtn.disabled = true;
+      el.loginBtn.textContent = 'กำลังตรวจสอบ...';
+      try {
+        const res = await fetch(`${API_URL}?action=login&playerId=${playerId}`);
+        const data = await res.json();
+        if (!data.ok) {
+          showAlert(el.loginAlert, data.message || 'ไม่พบรหัสผู้เล่น', 'error');
+          applyStatusUI(data.status || currentState.status, data.round || currentState.round);
           return;
         }
 
-        // รองรับทั้งรูปแบบ { rank, id, nav } และ { id, nav }
-        const sorted = [...rows]
-          .sort((a, b) => Number(b.nav ?? b.totalBalance ?? 0) - Number(a.nav ?? a.totalBalance ?? 0))
-          .slice(0, 10);
+        currentState.playerId = data.playerId;
+        currentState.budget = Number(data.budget) || 100000;
+        currentState.assets = data.assets || currentState.assets;
 
-        el.lbBody.innerHTML = sorted.map((item, idx) => {
-          const rank = idx + 1;
-          const id = item.id ?? item.playerId ?? '-';
-          const nav = item.nav ?? item.totalBalance ?? 0;
-          const medal = rank === 1 ? '🥇 ' : rank === 2 ? '🥈 ' : rank === 3 ? '🥉 ' : '';
-          return `
-            <tr>
-              <td>${medal}${rank}</td>
-              <td>${id}</td>
-              <td class="num-right">${formatNav(nav)}</td>
-            </tr>
-          `;
-        }).join('');
+        el.hudId.textContent = String(currentState.playerId).padStart(3, '0');
+        el.hudRound.textContent = data.round;
+        el.hudBudget.textContent = fmtMoney(currentState.budget);
 
-        showToast(el.lbToast, `อัปเดต Top 10 สำเร็จ (${new Date().toLocaleTimeString('th-TH')})`, 'ok');
+        renderAssets(currentState.assets);
+        el.insuranceCheck.checked = false;
+        el.luckySelect.value = '';
+        hideAlert(el.gameAlert);
+        recalcRemaining();
+
+        el.loginView.classList.add('hidden');
+        el.gameView.classList.remove('hidden');
       } catch (err) {
-        showToast(el.lbToast, 'ดึงคะแนนไม่สำเร็จ: ' + err.message, 'err');
+        showAlert(el.loginAlert, 'เกิดข้อผิดพลาดในการเชื่อมต่อ', 'error');
       } finally {
-        el.refreshLbBtn.disabled = false;
+        el.loginBtn.disabled = false;
+        el.loginBtn.textContent = 'เข้าสู่ระบบ';
       }
     }
 
-    el.syncBtn.addEventListener('click', syncDashboard);
-    el.toggleStatusBtn.addEventListener('click', handleToggleStatus);
-    el.drawLuckyBtn.addEventListener('click', handleDrawLucky);
-    el.refreshLbBtn.addEventListener('click', handleGetLeaderboard);
+    // ส่งแผนการลงทุนไปบันทึกที่ RawData (พร้อมเช็กสถานะรอบล่าสุดก่อนส่ง)
+    async function handleSubmit() {
+      hideAlert(el.gameAlert);
+      const inputs = [...document.querySelectorAll('.asset-input')];
+      const allocations = inputs.map((inp) => Math.max(0, Number(inp.value) || 0));
+      const insurance = el.insuranceCheck.checked;
+      const selectedNumber = Number(el.luckySelect.value);
 
-    // โหลดข้อมูลครั้งแรกเมื่อเปิดหน้า
-    syncDashboard();
-    handleGetLeaderboard();
+      if (!Number.isInteger(selectedNumber) || selectedNumber < 1 || selectedNumber > 10) {
+        showAlert(el.gameAlert, 'กรุณาเลือกเลขนำโชค 1 – 10 ก่อนส่งแผนครับ', 'error');
+        return;
+      }
+
+      const sumAssets = allocations.reduce((a, b) => a + b, 0);
+      if (currentState.budget - sumAssets - (insurance ? 10000 : 0) < 0) {
+        showAlert(el.gameAlert, 'เงินคงเหลือติดลบ ไม่สามารถส่งแผนได้', 'error');
+        return;
+      }
+
+      el.submitBtn.disabled = true;
+      el.submitBtn.textContent = 'กำลังส่งแผน...';
+
+      try {
+        // เช็กสถานะล่าสุดจากหลังบ้านก่อนส่ง 1 รอบ
+        const checkRes = await fetch(`${API_URL}?action=status`);
+        const checkData = await checkRes.json();
+        if (!checkData.ok || String(checkData.status).toUpperCase() !== 'OPEN') {
+          applyStatusUI(checkData.status || 'LOCKED', checkData.round || currentState.round);
+          showAlert(el.gameAlert, 'ระบบปิดรับส่งแผนชั่วคราว ไม่สามารถบันทึกข้อมูลได้', 'error');
+          return;
+        }
+
+        const payload = {
+          playerId: currentState.playerId,
+          allocations: allocations,
+          insurance: insurance,
+          selectedNumber: selectedNumber
+        };
+
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        showAlert(el.gameAlert, 'ส่งแผนเรียบร้อยแล้ว! กรุณาตรวจสอบแถวใหม่ในแท็บ RawData ของ Google Sheets', 'success');
+      } catch (err) {
+        showAlert(el.gameAlert, 'ส่งข้อมูลไม่สำเร็จ: ' + err.message, 'error');
+      } finally {
+        el.submitBtn.textContent = '💌 ส่งแผนการลงทุน';
+        recalcRemaining();
+      }
+    }
+
+    el.refreshBtn.addEventListener('click', fetchStatus);
+    el.loginBtn.addEventListener('click', handleLogin);
+    el.insuranceCheck.addEventListener('change', recalcRemaining);
+    el.submitBtn.addEventListener('click', handleSubmit);
+    el.logoutBtn.addEventListener('click', () => {
+      el.gameView.classList.add('hidden');
+      el.loginView.classList.remove('hidden');
+      fetchStatus();
+    });
+
+    // เริ่มต้นดึงสถานะทันทีที่เปิดหน้าเว็บ
+    fetchStatus();
   </script>
 </body>
 </html>
